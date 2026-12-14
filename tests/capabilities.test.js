@@ -13,6 +13,7 @@ const SKILL_NAMES = [
   "architecture-reviewer",
   "code-simplification-architect",
   "devops-engineer",
+  "explicit-state-modeling",
   "github-actions-engineer",
   "mobile-engineer",
   "performance-benchmarking",

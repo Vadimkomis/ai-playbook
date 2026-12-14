@@ -218,13 +218,29 @@ for (const integration of ["codex", "claude", "both"]) {
 test("all extras retain native permissions, references and validator contracts", async (t) => {
   const root = await target(t);
   await init(root, ["--agent", "both", "--with", "all"]);
-  assert.equal((await fs.readdir(path.join(root, ".agents/skills"))).length, 11);
+  const canonical = await fs.readdir(path.resolve(__dirname, "../.agents/skills"));
+  assert.deepEqual((await fs.readdir(path.join(root, ".agents/skills"))).sort(), canonical.sort());
   assert.equal((await fs.readdir(path.join(root, ".codex/agents"))).length, 7);
   assert.match(await read(root, ".codex/agents/senior-code-reviewer.toml"), /sandbox_mode = "read-only"/);
   assert.match(await read(root, ".claude/agents/independent-validator.md"), /Attest independence only/);
   await fs.access(path.join(root, ".ai-playbook/contracts/independent-validator/validate.cjs"));
   await fs.access(path.join(root, ".ai-playbook/workflows/performance-benchmarking/references/methodology.md"));
   await fs.access(path.join(root, "features.md"));
+  assert.equal(await doctor(root), 0);
+});
+test("explicit state modeling installs the runnable example and references for both agents", async (t) => {
+  const root = await target(t);
+  const name = "explicit-state-modeling";
+  await init(root, ["--with", name, "--agent", "both"]);
+  assert.deepEqual((await manifest(root)).extras, [name]);
+  const files = ["SKILL.md", "references/types.md", "references/tla.md",
+    "assets/Workflow.tla", "assets/Workflow.cfg", "scripts/verify-model.sh"];
+  for (const file of files) {
+    const expected = await read(path.resolve(__dirname, ".."), `.agents/skills/${name}/${file}`);
+    for (const base of [".ai-playbook/workflows", ".agents/skills", ".claude/skills"]) {
+      assert.equal(await read(root, `${base}/${name}/${file}`), expected);
+    }
+  }
   assert.equal(await doctor(root), 0);
 });
 test("reinstall retains extras and custom guidance when adding an integration", async (t) => {

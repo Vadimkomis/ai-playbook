@@ -8,6 +8,11 @@ Use `ai-playbook extras` to list names. Add one with `--with <name>`; repeat the
 flag for several. `--with specs` adds `features.md` and `evals.md` templates.
 `--with all` adds every available workflow and those templates.
 
+Use `--with explicit-state-modeling` to design new workflows or audit conflicting
+flags and asynchronous callbacks. Try “Model the save and retry transitions and
+check whether a cancelled save can complete a later retry.” The optional model
+check uses Java and a locally supplied TLC jar. Setup runs neither.
+
 Workflows live under `.ai-playbook/workflows/` with their references. Ask your
 agent to read a workflow when needed. Selecting a native integration also puts
 selected skills and agents in that tool's locations:

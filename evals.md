@@ -61,6 +61,13 @@ Test runners and CI are the authoritative source for pass/fail results.
 - Test mapping: `tests/capabilities.test.js`; `tests/cli.test.js`; `tests/fixtures/skill-activation.json`
 - Notes: Installation checks cover Codex and Claude reference files; deterministic content contracts cover fallback, approval, and inconclusive-result semantics. Hosted-agent pressure testing requires separately authorized delegation.
 
+## Explicit state modeling
+
+- Name: Portable state modeling and optional formal checks
+- Description: Both native layouts preserve the workflow, examples, model, configuration and runner.
+- Test mapping: `tests/cli.test.js`, `tests/capabilities.test.js`, `tests/fixtures/skill-activation.json`
+- Notes: Run the [TLC example and negative check](.agents/skills/explicit-state-modeling/references/tla.md) separately when changing the model.
+
 ## Independent validation
 
 - Name: Contract-valid candidate outcomes

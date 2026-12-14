@@ -23,6 +23,12 @@
     "incomplete": "Help with deployment.",
     "negative": "Write a unit test for this parser."
   },
+  "explicit-state-modeling": {
+    "direct": "Use explicit-state-modeling to design an import reducer and check retries in TLA+ with TLC.",
+    "indirect": "Audit why a cancelled upload can mark the next upload complete when callbacks arrive late.",
+    "incomplete": "These flags sometimes conflict. Which transitions should be legal?",
+    "negative": "Rename the label on a single visibility toggle."
+  },
   "github-actions-engineer": {
     "direct": "Use github-actions-engineer to fix this failing workflow.",
     "indirect": "Our pull-request checks are slow and expose overly broad token permissions.",

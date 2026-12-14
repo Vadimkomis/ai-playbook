@@ -5,6 +5,10 @@ link. Use the branch name until a PR exists, then rename the heading. Update the
 same entry throughout the work; keep implementation details and test results in
 the PR description and relevant documentation.
 
+## explicit-state-modeling
+
+Added an optional workflow for designing and auditing explicit states with a runnable TLA+ retry example.
+
 ## [PR #13](https://github.com/Vadimkomis/ai-playbook/pull/13) — Memory and simpler setup
 
 Keep setup to a short conversation and three portable Markdown docs. Preserve

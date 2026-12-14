@@ -53,5 +53,7 @@
 - Reviewer permissions and fresh-agent requirements remain enforced by the optional integrations.
 - Existing localization, architecture, review, QA, security, CI, DevOps, mobile,
   simplification and performance workflows remain available through `extras`.
+- The optional `explicit-state-modeling` workflow supports new designs and audits
+  with transition tests and a bounded TLA+ example for concurrent workflows.
 - Performance evidence and independent-validation result semantics remain unchanged;
   see [verification contracts](evals.md) and [integrations](docs/integrations.md).

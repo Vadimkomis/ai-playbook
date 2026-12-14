@@ -4,7 +4,7 @@ const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..");
 const SKILLS = [
   "app-localization", "architecture-reviewer", "code-simplification-architect",
-  "devops-engineer", "github-actions-engineer", "mobile-engineer",
+  "devops-engineer", "explicit-state-modeling", "github-actions-engineer", "mobile-engineer",
   "performance-benchmarking", "red-team-analyst", "senior-code-reviewer",
   "senior-qa-engineer", "validate-feature-candidate"
 ];
